@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+    <h1>Dashboard</h1>
+
+    <% if (typeof message !=='undefined' && message) { %>
+        <p class="message">
+            <%= message %>
+        </p>
+        <% } %>
+
+            <p>Welcome, <strong>
+                    <%= user.name %>
+                </strong></p>
+            <p>Email: <%= user.email %>
+            </p>
+            <p>Role: <%= user.role %>
+            </p>
+
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="/organizations">View Organizations</a></li>
+                <li><a href="/projects">View Projects</a></li>
+                <li><a href="/categories">View Categories</a></li>
+                <% if (user.role==='admin' ) { %>
+                    <li><a href="/users">View All Registered Users</a></li>
+                    <% } %>
+            </ul>
+
+            <p><a href="/logout">Log Out</a></p>
+
+            <%- include('partials/footer') %>

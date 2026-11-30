@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+    <h1>Log In</h1>
+
+    <% if (typeof message !=='undefined' && message) { %>
+        <p class="message">
+            <%= message %>
+        </p>
+        <% } %>
+
+            <% if (errors && errors.length> 0) { %>
+                <ul class="errors">
+                    <% errors.forEach((error)=> { %>
+                        <li>
+                            <%= error %>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } %>
+
+                    <form action="/login" method="POST" class="form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="<%= user.email %>" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required />
+                        </div>
+                        <button type="submit" class="btn">Log In</button>
+                    </form>
+
+                    <p>Do not have an account? <a href="/register">Register</a></p>
+
+                    <%- include('partials/footer') %>

@@ -77,3 +77,12 @@ INSERT INTO project_categories (project_id, category_id) VALUES
   (14, 2),
   (15, 4)
 ON CONFLICT DO NOTHING;
+-- Users table for authentication and authorization
+CREATE TABLE IF NOT EXISTS public.users (
+  user_id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

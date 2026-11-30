@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+    <h1>Registered Users</h1>
+
+    <p>Total users: <%= users.length %>
+    </p>
+
+    <% if (users.length===0) { %>
+        <p>No users registered yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach((u)=> { %>
+                        <tr>
+                            <td>
+                                <%= u.name %>
+                            </td>
+                            <td>
+                                <%= u.email %>
+                            </td>
+                            <td>
+                                <%= u.role %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+            <% } %>
+
+                <p><a href="/dashboard">Back to Dashboard</a></p>
+
+                <%- include('partials/footer') %>

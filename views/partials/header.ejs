@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %> | ServiceHub</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    <%= title %> | ServiceHub
+  </title>
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
+
 <body>
   <header>
     <nav class="navbar">
@@ -16,6 +20,16 @@
           <li><a href="/organizations" class="nav-link">Organizations</a></li>
           <li><a href="/projects" class="nav-link">Projects</a></li>
           <li><a href="/categories" class="nav-link">Categories</a></li>
+          <% if (typeof user !=='undefined' && user) { %>
+            <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+            <% if (user.role==='admin' ) { %>
+              <li><a href="/users" class="nav-link">Users</a></li>
+              <% } %>
+                <li><a href="/logout" class="nav-link">Log Out</a></li>
+                <% } else { %>
+                  <li><a href="/register" class="nav-link">Register</a></li>
+                  <li><a href="/login" class="nav-link">Log In</a></li>
+                  <% } %>
         </ul>
       </div>
     </nav>

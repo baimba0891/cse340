@@ -7,8 +7,9 @@
         <h2>
             <%= project.title %>
         </h2>
+    <% if (typeof user !=='undefined' && user && user.role==='admin' ) { %>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-
+        <% } %>
         <p>
             <%= project.description %>
         </p>
