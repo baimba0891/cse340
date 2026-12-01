@@ -95,8 +95,8 @@ app.listen(PORT, async () => {
     await testConnection();
     await db.query(`
       CREATE TABLE IF NOT EXISTS project_volunteers (
-        user_id INT NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
-        project_id INT NOT NULL REFERENCES service_projects(project_id) ON DELETE CASCADE,
+        user_id INT NOT NULL,
+        project_id INT NOT NULL,
         volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (user_id, project_id)
       );
