@@ -27,5 +27,20 @@
             </ul>
 
             <p><a href="/logout">Log Out</a></p>
+                <h2>Projects You Are Volunteering For</h2>
+                <% if (typeof volunteeredProjects !=='undefined' && volunteeredProjects.length> 0) { %>
+                    <ul>
+                        <% volunteeredProjects.forEach((p)=> { %>
+                            <li>
+                                <a href="/project/<%= p.project_id %>">
+                                    <%= p.title %>
+                                </a>
+                                - <a href="/project/<%= p.project_id %>/unvolunteer?from=dashboard">Remove volunteering</a>
+                            </li>
+                            <% }) %>
+                    </ul>
+                    <% } else { %>
+                        <p>You have not volunteered for any projects yet. Browse projects to volunteer.</p>
+                        <% } %>
 
             <%- include('partials/footer') %>

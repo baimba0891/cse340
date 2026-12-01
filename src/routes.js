@@ -5,6 +5,7 @@ import { showProjectsPage, showProjectDetailsPage, showEditProjectForm, processE
 import { showCategoriesPage, showCategoryDetailsPage, showNewCategoryForm, processNewCategoryForm, showEditCategoryForm, processEditCategoryForm } from './controllers/categories.js';
 import { showRegisterForm, processRegister, showLoginForm, processLogin, processLogout, showDashboard } from './controllers/auth.js';
 import { showUsersPage } from './controllers/users.js';
+import { processVolunteerForProject, processRemoveVolunteering } from './controllers/volunteers.js';
 import { requireLogin, requireRole } from './middleware/auth.js';
 import { testErrorPage } from './controllers/errors.js';
 
@@ -29,6 +30,9 @@ router.post('/logout', processLogout);
 
 // Dashboard - requires login
 router.get('/dashboard', requireLogin, showDashboard);
+// Volunteering - requires login
+router.get('/project/:id/volunteer', requireLogin, processVolunteerForProject);
+router.get('/project/:id/unvolunteer', requireLogin, processRemoveVolunteering);
 
 // Users list - requires admin role
 router.get('/users', requireRole('admin'), showUsersPage);

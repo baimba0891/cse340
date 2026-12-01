@@ -1,6 +1,7 @@
 // Import needed model functions and bcrypt for password hashing
 import bcrypt from 'bcryptjs';
 import { getUserByEmail, createUser } from '../models/users.js';
+import { getVolunteeredProjectsByUser } from '../models/volunteers.js';
 
 // Helper to get a one-time message from the session
 const getMessage = (req) => {
@@ -83,7 +84,14 @@ const processLogout = async (req, res) => {
 const showDashboard = async (req, res) => {
   const title = 'Dashboard';
   const user = req.session.user;
-  res.render('dashboard', { title, user, message: getMessage(req) });
+  let volunteeredProjects = [];
+  try {
+    volunteeredProjects = await getVolunteeredProjectsByUser(user.user_id);
+  } catch (error) {
+    console.error('Error loading volunteered projects:', error);
+  }
+  res.render('dashboard', { title, user, volunteeredProjects, message: getMessage(req) });
+};
 };
 
 export { showRegisterForm, processRegister, showLoginForm, processLogin, processLogout, showDashboard };

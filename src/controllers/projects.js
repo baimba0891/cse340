@@ -2,6 +2,7 @@
 import { getUpcomingProjects, getProjectDetails, updateProject } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
+import { isVolunteer } from '../models/volunteers.js';
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
 // Define any controller functions
@@ -12,13 +13,19 @@ const showProjectsPage = async (req, res) => {
 };
 
 const showProjectDetailsPage = async (req, res) => {
-    const projectId = req.params.id;
+  const projectId = req.params.id;
   const project = await getProjectDetails(projectId);
   const categories = await getCategoriesByProjectId(projectId);
-    const title = 'Project Details';
-
-  res.render('project', { title, project, categories });
-  };
+  const title = 'Project Details';
+  const user = req.session ? req.session.user : null;
+  const message = req.session ? req.session.message : null;
+  if (req.session) delete req.session.message;
+  let userIsVolunteer = false;
+  if (user) {
+    userIsVolunteer = await isVolunteer(user.user_id, projectId);
+  }
+  res.render('project', { title, project, categories, user, isVolunteer: userIsVolunteer, message });
+};
   
   const showEditProjectForm = async (req, res) => {
   const projectId = req.params.id;

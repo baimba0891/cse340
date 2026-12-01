@@ -35,5 +35,20 @@
                         </a></li>
                     <% }) %>
             </ul>
+                <% if (typeof message !=='undefined' && message) { %>
+                    <p class="message">
+                        <%= message %>
+                    </p>
+                    <% } %>
+                
+                        <% if (typeof user !=='undefined' && user) { %>
+                            <% if (isVolunteer) { %>
+                                <p>You are volunteering for this project.</p>
+                                <p><a href="/project/<%= project.project_id %>/unvolunteer" class="btn">Remove volunteering</a></p>
+                                <% } else { %>
+                                    <p><a href="/project/<%= project.project_id %>/volunteer" class="btn">Volunteer for this project</a>
+                                    </p>
+                                    <% } %>
+                                        <% } %>
     </main>
     <%- include('partials/footer') %>

@@ -86,3 +86,10 @@ CREATE TABLE IF NOT EXISTS public.users (
   role VARCHAR(50) NOT NULL DEFAULT 'user',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+-- W06: Volunteering - many-to-many users <-> service_projects
+CREATE TABLE IF NOT EXISTS project_volunteers (
+  user_id INT NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+  project_id INT NOT NULL REFERENCES service_projects(project_id) ON DELETE CASCADE,
+  volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, project_id)
+);
