@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { testConnection } from './src/models/db.js';
+import db, { testConnection } from './src/models/db.js';
 import router from './src/routes.js';
 import session from 'express-session';
 
@@ -93,6 +93,14 @@ app.use((err, req, res, next) => {
 app.listen(PORT, async () => {
   try {
     await testConnection();
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS project_volunteers (
+        user_id INT NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+        project_id INT NOT NULL REFERENCES service_projects(project_id) ON DELETE CASCADE,
+        volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (user_id, project_id)
+      );
+    `);
     console.log(`Server is running at http://127.0.0.1:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
   } catch (error) {
