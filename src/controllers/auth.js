@@ -92,6 +92,5 @@ const showDashboard = async (req, res) => {
   }
   res.render('dashboard', { title, user, volunteeredProjects, message: getMessage(req) });
 };
-};
 
 export { showRegisterForm, processRegister, showLoginForm, processLogin, processLogout, showDashboard };
