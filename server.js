@@ -89,7 +89,8 @@ app.use((err, req, res, next) => {
         stack: err.stack
     };
   
-    res.status(status).render(`errors/${template}`, context);
+  res.status(status).render(`errors/${template}`, context);
+  });
 app.listen(PORT, async () => {
   try {
     await testConnection();
@@ -175,5 +176,4 @@ app.listen(PORT, async () => {
   } catch (error) {
     console.error('Error connecting to the database:', error);
   }
-});
 });
