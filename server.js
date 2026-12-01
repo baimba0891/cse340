@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import db, { testConnection } from './src/models/db.js';
+import fs from 'node:fs';
 import router from './src/routes.js';
 import session from 'express-session';
 
@@ -89,10 +90,15 @@ app.use((err, req, res, next) => {
     };
   
     res.status(status).render(`errors/${template}`, context);
-});
 app.listen(PORT, async () => {
   try {
     await testConnection();
+    const check = await db.query(`SELECT to_regclass('public.service_projects') AS exists;`);
+    if (!check.rows[0].exists) {
+      const setupSql = fs.readFileSync('./src/setup.sql', 'utf8');
+      await db.query(setupSql);
+      console.log('Setup tables created from setup.sql');
+    }
     await db.query(`
       CREATE TABLE IF NOT EXISTS project_volunteers (
         user_id INT NOT NULL,
@@ -106,4 +112,5 @@ app.listen(PORT, async () => {
   } catch (error) {
     console.error('Error connecting to the database:', error);
   }
+});
 });
