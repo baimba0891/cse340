@@ -141,22 +141,22 @@ app.listen(PORT, async () => {
     `);
     await db.query(`
       INSERT INTO service_projects (project_id, organization_id, title, description, location, project_date) VALUES
-      (1, 1, 'Community Food Drive', 'Help sort and distribute food to families in need.', 'Downtown Community Center', '2025-11-15'),
-      (2, 1, 'Beach Cleanup', 'Join us to clean up the local beach and protect marine life.', 'Sunny Beach', '2025-11-22'),
-      (3, 2, 'Literacy Tutoring', 'Tutor children in reading and writing.', 'City Library', '2025-11-18'),
-      (4, 2, 'Senior Companionship', 'Spend time with elderly residents at care homes.', 'Sunset Care Home', '2025-11-20'),
-      (5, 3, 'Tech Workshop for Youth', 'Teach basic computer skills to teenagers.', 'Youth Center', '2025-12-01'),
-      (6, 3, 'Tree Planting Day', 'Plant trees in the local park to combat deforestation.', 'Green Park', '2025-12-05'),
-      (7, 1, 'Homeless Shelter Support', 'Serve meals and provide support at the shelter.', 'Hope Shelter', '2025-11-25'),
-      (8, 2, 'Health Awareness Campaign', 'Educate the community about health and hygiene.', 'Community Hall', '2025-12-10'),
-      (9, 3, 'Art for Kids', 'Lead art workshops for children.', 'Art Center', '2025-12-12'),
-      (10, 1, 'Park Restoration', 'Restore benches and pathways in the park.', 'Central Park', '2025-12-15'),
-      (11, 2, 'Blood Donation Drive', 'Organize a blood donation event.', 'City Hospital', '2025-12-18'),
-      (12, 3, 'Career Mentorship', 'Mentor high school students on career choices.', 'High School Auditorium', '2025-12-20'),
-      (13, 1, 'Recycling Drive', 'Collect and sort recyclable materials.', 'Recycling Center', '2026-01-10'),
-      (14, 2, 'Community Garden', 'Help maintain the community garden.', 'Garden Plot 5', '2026-01-15'),
-      (15, 3, 'Coding Bootcamp', 'Teach kids to code through fun projects.', 'Tech Hub', '2026-01-20')
-      ON CONFLICT (project_id) DO NOTHING;
+      (1, 1, 'Community Food Drive', 'Help sort and distribute food to families in need.', 'Downtown Community Center', '11-15'),
+      (2, 1, 'Beach Cleanup', 'Join us to clean up the local beach and protect marine life.', 'Sunny Beach', '2027-11-22'),
+      (3, 2, 'Literacy Tutoring', 'Tutor children in reading and writing.', 'City Library', '2027-11-18'),
+      (4, 2, 'Senior Companionship', 'Spend time with elderly residents at care homes.', 'Sunset Care Home', '2027-11-20'),
+      (5, 3, 'Tech Workshop for Youth', 'Teach basic computer skills to teenagers.', 'Youth Center', '2027-12-01'),
+      (6, 3, 'Tree Planting Day', 'Plant trees in the local park to combat deforestation.', 'Green Park', '2027-12-05'),
+      (7, 1, 'Homeless Shelter Support', 'Serve meals and provide support at the shelter.', 'Hope Shelter', '2027-11-25'),
+      (8, 2, 'Health Awareness Campaign', 'Educate the community about health and hygiene.', 'Community Hall', '2027-12-10'),
+      (9, 3, 'Art for Kids', 'Lead art workshops for children.', 'Art Center', '2027-12-12'),
+      (10, 1, 'Park Restoration', 'Restore benches and pathways in the park.', 'Central Park', '2027-12-15'),
+      (11, 2, 'Blood Donation Drive', 'Organize a blood donation event.', 'City Hospital', '2027-12-18'),
+      (12, 3, 'Career Mentorship', 'Mentor high school students on career choices.', 'High School Auditorium', '2027-12-20'),
+      (13, 1, 'Recycling Drive', 'Collect and sort recyclable materials.', 'Recycling Center', '2027-01-10'),
+      (14, 2, 'Community Garden', 'Help maintain the community garden.', 'Garden Plot 5', '2027-01-15'),
+      (15, 3, 'Coding Bootcamp', 'Teach kids to code through fun projects.', 'Tech Hub', '2027-01-20')
+      ON CONFLICT (project_id) DO UPDATE SET project_date = EXCLUDED.project_date;
     `);
     await db.query(`
       INSERT INTO project_categories (project_id, category_id) VALUES
