@@ -141,7 +141,7 @@ app.listen(PORT, async () => {
     `);
     await db.query(`
       INSERT INTO service_projects (project_id, organization_id, title, description, location, project_date) VALUES
-      (1, 1, 'Community Food Drive', 'Help sort and distribute food to families in need.', 'Downtown Community Center', '11-15'),
+      (1, 1, 'Community Food Drive', 'Help sort and distribute food to families in need.', 'Downtown Community Center', '2027-11-15'),
       (2, 1, 'Beach Cleanup', 'Join us to clean up the local beach and protect marine life.', 'Sunny Beach', '2027-11-22'),
       (3, 2, 'Literacy Tutoring', 'Tutor children in reading and writing.', 'City Library', '2027-11-18'),
       (4, 2, 'Senior Companionship', 'Spend time with elderly residents at care homes.', 'Sunset Care Home', '2027-11-20'),
