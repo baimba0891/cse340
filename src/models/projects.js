@@ -127,4 +127,40 @@ const updateProject = async (projectId, title, description, location, project_da
 
   return result.rows[0];
 };
-export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, getProjectsByCategoryId , updateProject};
+const createProject = async (title, description, location, project_date, organization_id) => {
+  const query = `
+    INSERT INTO public.service_projects (title, description, location, project_date, organization_id)
+    VALUES ($1, $2, $3, $4, $5)
+    RETURNING *;
+  `;
+  const queryParams = [title, description, location, project_date, organization_id];
+  const result = await db.query(query, queryParams);
+  return result.rows[0];
+};
+
+const updateProjectCategories = async (projectId, categoryIds = []) => {
+  const ids = Array.isArray(categoryIds)
+    ? categoryIds.map((id) => Number(id)).filter((id) => Number.isInteger(id) && id > 0)
+    : categoryIds
+      ? [Number(categoryIds)].filter((id) => Number.isInteger(id) && id > 0)
+      : [];
+
+  await db.query('DELETE FROM public.project_categories WHERE project_id = $1', [projectId]);
+
+  for (const categoryId of ids) {
+    await db.query(
+      'INSERT INTO public.project_categories (project_id, category_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+      [projectId, categoryId]
+    );
+  }
+};
+export {
+  getAllProjects,
+  getProjectsByOrganizationId,
+  getUpcomingProjects,
+  getProjectDetails,
+  getProjectsByCategoryId,
+  createProject,
+  updateProject,
+  updateProjectCategories
+};

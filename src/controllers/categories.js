@@ -1,7 +1,19 @@
-// Import any needed model functions
-import { getAllCategories, getCategoryDetails, createCategory, updateCategory } from '../models/categories.js';
+import { body, validationResult } from 'express-validator';
+import {
+  getAllCategories,
+  getCategoryDetails,
+  createCategory,
+  updateCategory
+} from '../models/categories.js';
 import { getProjectsByCategoryId } from '../models/projects.js';
-
+const categoryValidation = [
+  body('name')
+    .trim()
+    .notEmpty()
+    .withMessage('Category name is required.')
+    .isLength({ min: 3, max: 100 })
+    .withMessage('Category name must be between 3 and 100 characters.')
+];
 // Define any controller functions
 const showCategoriesPage = async (req, res) => {
     const categories = await getAllCategories();
@@ -76,4 +88,12 @@ const processEditCategoryForm = async (req, res) => {
   }
 };
 // Export any controller functions
-export { showCategoriesPage, showCategoryDetailsPage, showNewCategoryForm, processNewCategoryForm, showEditCategoryForm, processEditCategoryForm };
+export {
+  showCategoriesPage,
+  showCategoryDetailsPage,
+  showNewCategoryForm,
+  processNewCategoryForm,
+  showEditCategoryForm,
+  processEditCategoryForm,
+  categoryValidation
+};

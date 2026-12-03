@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+
+        <% if (errors && errors.length> 0) { %>
+            <ul>
+                <% errors.forEach(err=> { %>
+                    <li>
+                        <%= err.msg || err %>
+                    </li>
+                    <% }) %>
+            </ul>
+            <% } %>
+
+                <form action="/edit-organization/<%= organization.organization_id %>" method="POST">
+                    <label for="name">Organization Name</label>
+                    <input type="text" id="name" name="name" value="<%= organization.name %>" required maxlength="100">
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required
+                        maxlength="500"><%= organization.description %></textarea>
+
+                    <label for="contact_email">Contact Email</label>
+                    <input type="email" id="contact_email" name="contact_email"
+                        value="<%= organization.contact_email %>" required maxlength="100">
+
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" value="<%= organization.phone %>" maxlength="50">
+
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" value="<%= organization.website %>" maxlength="200">
+
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" value="<%= organization.address %>" maxlength="200">
+
+                    <button type="submit">Update Organization</button>
+                    <a href="/organization/<%= organization.organization_id %>">Cancel</a>
+                </form>
+    </main>
+    <%- include('partials/footer') %>

@@ -1,5 +1,8 @@
 <%- include('partials/header') %>
 <h1 class="page-title"><%= title %></h1>
+<% if (typeof user !=='undefined' && user && user.role==='admin' ) { %>
+  <p><a href="/new-project">Create New Project</a></p>
+  <% } %>
 <div class="card-grid">
   <% serviceProjects.forEach((project) => { %>
     <div class="card">
